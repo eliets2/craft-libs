@@ -78,9 +78,14 @@ All crates share the workspace version. See [the versioning policy](docs/version
   this repository outside mesh-ops calls either function.
 - After a remap, the tangents of the material's vertices are computed again from the new UVs, so
   a map that turns or mirrors the UVs no longer leaves tangents along the old U axis. A map that
-  leaves every UV as it was keeps the stored tangents, and other materials keep theirs. Where a
-  mirrored UV needs a split vertex, the copy is appended to the mesh, so the vertex count can grow
-  by more than the shared vertices the remap already duplicated.
+  leaves every UV as it was keeps the stored tangents, and other materials keep theirs. Where the
+  new tangent frames differ between the corners of one vertex (a mirrored UV, for example), the
+  vertex is split and the copy is appended to the mesh, so the vertex count can grow
+  by more than the shared vertices the remap already duplicated. Callers that keep per-vertex
+  data beside the mesh must expect appended vertices and re-indexed triangles of the material.
+- `Mesh::validate` adds a submesh's start and count as `u64`, so on 32-bit targets such as
+  `wasm32` a range whose sum overflows `usize` is reported as out of range instead of
+  overflowing. The remaps rely on this check.
 - `Mesh::uv_tiles` returns no tiles for a mesh without one UV per vertex, or with normals, tangents
   or colors that are present but not one per vertex. Before, it listed tiles from the UVs it could
   read. `Mesh::map_material_uvs` and `map_material_uvs_with` also return an error for such a mesh.
