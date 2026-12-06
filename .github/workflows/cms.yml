@@ -25,6 +25,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: dtolnay/rust-toolchain@stable
+      # Pull requests restore the cache but never save one (a large entry per open PR otherwise).
+      - uses: step-security/rust-cache@v2.9.2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       # Release: the FOGRA39 fit and ink-limit tests take about 35 s in debug and 4 s here. Tests that need
       # installed system profiles print "skipped:" when none are present.
       - run: cargo test -p craft-cms --all-features --release --locked -- --nocapture

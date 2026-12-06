@@ -17,6 +17,7 @@ workflows:
     '.github/workflows/cms.yml':
         - 'actions/checkout@v7.0.1'
         - 'dtolnay/rust-toolchain@stable'
+        - 'step-security/rust-cache@v2.9.2'
     '.github/workflows/crw.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
