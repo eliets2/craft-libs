@@ -32,7 +32,7 @@ jobs:
       # Pull requests restore the cache but never save one (a large entry per open PR otherwise).
       - uses: step-security/rust-cache@v2.9.2
         with:
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: true
       # The macOS backend type-checks from Linux; it needs no linker or SDK.
       - run: cargo clippy -p craft-menu --lib --locked --target aarch64-apple-darwin -- -D warnings
       - run: cargo clippy -p craft-menu --lib --locked --target wasm32-unknown-unknown -- -D warnings
