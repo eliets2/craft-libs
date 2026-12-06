@@ -36,7 +36,7 @@ jobs:
       # Pull requests restore the cache but never save one (a large entry per open PR otherwise).
       - uses: step-security/rust-cache@v2.9.2
         with:
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: true
       - name: Kernel property suites, 4x cases
         run: cargo test --locked -p craft-geom -p craft-pathops -p craft-trace
         env:
@@ -54,5 +54,5 @@ jobs:
       # Pull requests restore the cache but never save one (a large entry per open PR otherwise).
       - uses: step-security/rust-cache@v2.9.2
         with:
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: true
       - run: cargo check --locked -p craft-geom -p craft-pathops -p craft-trace --target wasm32-unknown-unknown
