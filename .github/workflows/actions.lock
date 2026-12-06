@@ -13,6 +13,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'step-security/dtolnay-rust-toolchain@v1.0.0'
         - 'step-security/harden-runner@v2.22.4'
+        - 'step-security/rust-cache@v2.9.2'
         - 'storytold/craft-common-actions@be5bc5fc0f00cc0e20023f0d64f077de13e9da32'
     '.github/workflows/cms.yml':
         - 'actions/checkout@v7.0.1'

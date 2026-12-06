@@ -41,6 +41,10 @@ jobs:
           toolchain: stable
           components: clippy
           targets: wasm32-unknown-unknown
+      # Pull requests restore the cache but never save one (a large entry per open PR otherwise).
+      - uses: step-security/rust-cache@v2.9.2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       # Each feature on its own, so code that needs another feature fails here.
       - name: Clippy, each feature alone
         run: |
@@ -77,6 +81,10 @@ jobs:
       - uses: step-security/dtolnay-rust-toolchain@v1.0.0
         with:
           toolchain: stable
+      # Pull requests restore the cache but never save one (a large entry per open PR otherwise).
+      - uses: step-security/rust-cache@v2.9.2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: cargo test -p craft-audio --no-default-features --features lossless-encode --locked
       - run: cargo test -p craft-audio --no-default-features --features pcm-encode --locked --lib
       - run: cargo test -p craft-audio --no-default-features --features flac-encode --locked --lib
@@ -98,6 +106,10 @@ jobs:
       - uses: step-security/dtolnay-rust-toolchain@v1.0.0
         with:
           toolchain: stable
+      # Pull requests restore the cache but never save one (a large entry per open PR otherwise).
+      - uses: step-security/rust-cache@v2.9.2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - uses: actions/cache@v6.1.0
         with:
           path: ${{ runner.temp }}/media-fixtures/opus/vectors
