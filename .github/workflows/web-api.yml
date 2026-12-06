@@ -37,6 +37,10 @@ jobs:
           toolchain: stable
           components: clippy
           targets: wasm32-unknown-unknown
+      # Pull requests restore the cache but never save one (a large entry per open PR otherwise).
+      - uses: step-security/rust-cache@v2.9.2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Read the wasm-bindgen version from Cargo.lock
         id: wasm-bindgen
         shell: bash
