@@ -50,6 +50,7 @@ workflows:
     '.github/workflows/menu.yml':
         - 'actions/checkout@v7.0.1'
         - 'dtolnay/rust-toolchain@stable'
+        - 'step-security/rust-cache@v2.9.2'
     '.github/workflows/nightly.yml': []
     '.github/workflows/pbr.yml': []
     '.github/workflows/pdf.yml':
