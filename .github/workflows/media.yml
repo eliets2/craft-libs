@@ -44,7 +44,7 @@ jobs:
       # Pull requests restore the cache but never save one (a large entry per open PR otherwise).
       - uses: step-security/rust-cache@v2.9.2
         with:
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: true
       - run: cargo clippy -p craft-media --all-targets --locked --no-default-features -- -D warnings
       - run: cargo clippy -p craft-media --all-targets --locked --no-default-features --features bitstream -- -D warnings
       - run: cargo clippy -p craft-media --all-targets --locked --no-default-features --features matroska -- -D warnings
@@ -73,7 +73,7 @@ jobs:
       # Pull requests restore the cache but never save one (a large entry per open PR otherwise).
       - uses: step-security/rust-cache@v2.9.2
         with:
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: true
       - name: Build tests while installing ffmpeg
         run: |
           # The man-db index rebuild after dpkg is slow on hosted runners.
